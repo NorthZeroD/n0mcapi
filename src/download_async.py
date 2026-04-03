@@ -20,7 +20,7 @@ async def fetch_bytes(session: ClientSession, url: str, retries: int = 3) -> byt
             if attempt == retries:
                 raise
 
-            await asyncio.sleep(2 ** attempt)
+            await asyncio.sleep(2**attempt)
     raise RuntimeError("unreachable")
 
 
@@ -29,12 +29,7 @@ async def fetch_json(session: ClientSession, url: str) -> dict:
     return json.loads(data)
 
 
-async def download_file(
-    session: ClientSession,
-    url: str,
-    path: Path,
-    retries: int = 3
-):
+async def download_file(session: ClientSession, url: str, path: Path, retries: int = 3):
     path.parent.mkdir(parents=True, exist_ok=True)
 
     for attempt in range(1, retries + 1):
@@ -45,7 +40,7 @@ async def download_file(
                 async with session.get(url) as resp:
                     resp.raise_for_status()
 
-                    with open(path, 'wb') as f:
+                    with open(path, "wb") as f:
                         async for chunk in resp.content.iter_chunked(8192):
                             f.write(chunk)
 
@@ -59,14 +54,11 @@ async def download_file(
                 print(f"[FILE] ❌ giving up: {url}")
                 return
 
-            await asyncio.sleep(2 ** attempt)
+            await asyncio.sleep(2**attempt)
 
 
 async def process_version(
-    session: ClientSession,
-    version_id: str,
-    version_url: str,
-    base: Path
+    session: ClientSession, version_id: str, version_url: str, base: Path
 ):
     try:
         print(f"[{version_id}] fetching version json...")
@@ -79,21 +71,14 @@ async def process_version(
         with open(version_dir / f"{version_id}.json", "w", encoding="utf-8") as f:
             json.dump(version_json, f, indent=2)
 
-        server_url = (
-            version_json
-            .get("downloads", {})
-            .get("server", {})
-            .get("url")
-        )
+        server_url = version_json.get("downloads", {}).get("server", {}).get("url")
 
         if not server_url:
             print(f"[{version_id}] no server url")
             return
 
         await download_file(
-            session,
-            server_url,
-            version_dir / f"minecraft_server.{version_id}.jar"
+            session, server_url, version_dir / f"minecraft_server.{version_id}.jar"
         )
 
         print(f"[{version_id}] ✅️ done")
@@ -107,19 +92,15 @@ async def main():
 
     async with aiohttp.ClientSession() as session:
         manifest = await fetch_json(
-            session,
-            "https://piston-meta.mojang.com/mc/game/version_manifest.json"
+            session, "https://piston-meta.mojang.com/mc/game/version_manifest.json"
         )
 
         versions = manifest["versions"]
 
-        tasks = [
-            process_version(session, v["id"], v["url"], base)
-            for v in versions
-        ]
+        tasks = [process_version(session, v["id"], v["url"], base) for v in versions]
 
         await asyncio.gather(*tasks)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     asyncio.run(main())

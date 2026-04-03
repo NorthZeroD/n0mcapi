@@ -1,8 +1,10 @@
 from typing import TypedDict
 
+
 class Latest(TypedDict):
     release: str
     snapshot: str
+
 
 class Version(TypedDict):
     id: str
@@ -10,6 +12,7 @@ class Version(TypedDict):
     url: str
     time: str
     releaseTime: str
+
 
 class VersionManifest(TypedDict):
     latest: Latest
