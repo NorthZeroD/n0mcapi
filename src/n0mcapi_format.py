@@ -37,4 +37,4 @@ class VersionN0(TypedDict):
     resource_major: int
     resource_minor: int
     data_major: int
-    data_major: int
+    data_minor: int
