@@ -8,10 +8,10 @@ class VersionN0(TypedDict):
     compliance_level: int
     version_id_json_url: str
     version_id_json_sha1: str
-    asset_index_id: str
     asset_index_json_url: str
     asset_index_json_sha1: str
     asset_index_json_size: int
+    asset_index_id: str
     asset_total_size: int
     client_jar_url: str
     client_jar_sha1: str
