@@ -1,7 +1,7 @@
 import requests, json
 from requests import Response
 from pathlib import Path
-from version_manifest import VersionManifest, Version
+from version_manifest_format import VersionManifest, Version
 
 
 def download(url: str, path: str, base: str = ".temp") -> Response:
