@@ -1,7 +1,6 @@
 from typing import TypedDict
 
 class VersionN0(TypedDict):
-    api_version: int
     version_id: str
     version_type: str
     release_time: str
@@ -38,3 +37,11 @@ class VersionN0(TypedDict):
     resource_minor: int
     data_major: int
     data_minor: int
+
+class ContentN0(TypedDict):
+    api_version: int
+    latest_version: str
+    latest_release: str
+    latest_snapshot: str
+    version: VersionN0
+    # versions...
