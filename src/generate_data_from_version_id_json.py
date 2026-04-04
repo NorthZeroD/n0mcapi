@@ -44,8 +44,8 @@ def extract_data_from_version_id_json(
 
     result: dict = {}
     result = {
-        "version_id": version_id,
-        "version_type": j["type"],
+        # "version_id": version_id,
+        # "version_type": j["type"],
         # "release_time": j["releaseTime"],
         "asset_index_id": asset_index["id"],
         "asset_index_url": asset_index["url"],

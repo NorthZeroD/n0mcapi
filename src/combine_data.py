@@ -11,7 +11,7 @@ def merge(dict1, dict2) -> dict:
     return dict1
 
 
-def combine(the_results_dir: Path) -> dict:
+def combine(the_results_dir: Path, api_version: int) -> dict:
     with open(the_results_dir / "result_of_version_manifest_v2_json.json", "rt") as f:
         vmj: dict = json.loads(f.read())
     with open(the_results_dir / "result_of_version_id_json.json", "rt") as f:
@@ -20,13 +20,15 @@ def combine(the_results_dir: Path) -> dict:
         vj: dict = json.loads(f.read())
 
     r = merge(vmj.copy(), vij)
-    result = merge(r.copy(), vj)
+    rr = merge(r.copy(), vj)
+    result = {"api_version": api_version} | rr
     return result
 
 
 if __name__ == "__main__":
     cwd = Path.cwd()
-    r = combine(cwd)
+    api_version = 1
+    r = combine(cwd, api_version)
     s = json.dumps(r, indent=2)
     with open("n0mcapi.json", "wt") as f:
         f.write(s)

@@ -1,6 +1,7 @@
 from typing import TypedDict
 
 class VersionN0(TypedDict):
+    api_version: int
     version_id: str
     version_type: str
     release_time: str

@@ -29,7 +29,7 @@ def extract_data_from_version_manifest_v2_json(
 
 
 def gen(version_manifest_v2_json_path: Path) -> dict:
-    with open("version_manifest_v2.json", "rt") as f:
+    with open(version_manifest_v2_json_path, "rt") as f:
         version_manifest_v2_json = f.read()
     return extract_data_from_version_manifest_v2_json(version_manifest_v2_json)
 
