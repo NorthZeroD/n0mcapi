@@ -89,15 +89,21 @@ async def process_version(
 
 async def main():
     base = Path(".temp")
+    base.mkdir(parents=True, exist_ok=True)
 
     async with aiohttp.ClientSession() as session:
         manifest = await fetch_json(
             session, "https://piston-meta.mojang.com/mc/game/version_manifest.json"
         )
+        with open(base / "version_manifest.json", "wt") as f:
+            f.write(json.dumps(manifest, indent=2))
 
         versions = manifest["versions"]
 
-        tasks = [process_version(session, v["id"], v["url"], base) for v in versions]
+        tasks = [
+            process_version(session, v["id"], v["url"], base / "versions")
+            for v in versions
+        ]
 
         await asyncio.gather(*tasks)
 
