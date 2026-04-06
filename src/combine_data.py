@@ -1,4 +1,4 @@
-import json
+import json, sys
 from pathlib import Path
 
 
@@ -26,9 +26,12 @@ def combine(the_results_dir: Path, api_version: int) -> dict:
 
 
 if __name__ == "__main__":
+    argv = sys.argv
+    argc = len(argv)
+    idt = None if argc == 2 and argv[1] == "release" else 2
     cwd = Path.cwd()
     api_version = 100
     r = combine(cwd, api_version)
-    s = json.dumps(r, indent=2)
+    s = json.dumps(r, indent=idt)
     with open("n0mcapi.json", "wt") as f:
         f.write(s)
