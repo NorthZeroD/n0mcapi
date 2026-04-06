@@ -71,14 +71,14 @@ async def process_version(
         with open(version_dir / f"{version_id}.json", "w", encoding="utf-8") as f:
             json.dump(version_json, f, indent=2)
 
-        server_url = version_json.get("downloads", {}).get("server", {}).get("url")
+        client_url = version_json.get("downloads", {}).get("client", {}).get("url")
 
-        if not server_url:
-            print(f"[{version_id}] no server url")
+        if not client_url:
+            print(f"[{version_id}] no client url")
             return
 
         await download_file(
-            session, server_url, version_dir / f"minecraft_server.{version_id}.jar"
+            session, client_url, version_dir / f"{version_id}.jar"
         )
 
         print(f"[{version_id}] ✅️ done")
@@ -93,9 +93,9 @@ async def main():
 
     async with aiohttp.ClientSession() as session:
         manifest = await fetch_json(
-            session, "https://piston-meta.mojang.com/mc/game/version_manifest.json"
+            session, "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
         )
-        with open(base / "version_manifest.json", "wt") as f:
+        with open(base / "version_manifest_v2.json", "wt") as f:
             f.write(json.dumps(manifest, indent=2))
 
         versions = manifest["versions"]
