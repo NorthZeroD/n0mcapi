@@ -27,7 +27,7 @@ def combine(the_results_dir: Path, api_version: int) -> dict:
 
 if __name__ == "__main__":
     cwd = Path.cwd()
-    api_version = 1
+    api_version = 100
     r = combine(cwd, api_version)
     s = json.dumps(r, indent=2)
     with open("n0mcapi.json", "wt") as f:
