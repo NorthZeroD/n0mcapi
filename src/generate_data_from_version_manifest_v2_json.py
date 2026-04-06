@@ -28,7 +28,7 @@ def extract_data_from_version_manifest_v2_json(
     return result
 
 
-def gen(version_manifest_v2_json_path: Path) -> dict:
+def main(version_manifest_v2_json_path: Path) -> dict:
     with open(version_manifest_v2_json_path, "rt") as f:
         version_manifest_v2_json = f.read()
     return extract_data_from_version_manifest_v2_json(version_manifest_v2_json)
@@ -36,7 +36,7 @@ def gen(version_manifest_v2_json_path: Path) -> dict:
 
 if __name__ == "__main__":
     cwd = Path.cwd()
-    r = gen(cwd / "version_manifest_v2.json")
+    r = main(cwd / "version_manifest_v2.json")
     s = json.dumps(r, indent=2)
     with open("result_of_version_manifest_v2_json.json", "wt") as f:
         f.write(s)

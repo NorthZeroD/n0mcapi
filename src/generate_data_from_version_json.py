@@ -63,7 +63,7 @@ def extract_data_from_version_json(version_json_str: str) -> dict:
     return result
 
 
-def gen(the_versions_dir: Path) -> dict:
+def main(the_versions_dir: Path) -> dict:
     result: dict = {}
     for subdir in the_versions_dir.iterdir():
         version_id = str(subdir.name)
@@ -82,7 +82,7 @@ def gen(the_versions_dir: Path) -> dict:
 
 if __name__ == "__main__":
     cwd = Path.cwd()
-    r = gen(cwd)
+    r = main(cwd / "versions")
     s = json.dumps(r, indent=2)
     with open("result_of_version_json.json", "wt") as f:
         f.write(s)
