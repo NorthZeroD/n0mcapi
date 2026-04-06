@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
 
-shopt -s nullglob
+set -e
 
-for jar in */minecraft_server.*.jar; do
-    dir=${jar%/*}
-    echo "Processing $jar ..."
+BASE_DIR="versions"
 
-    (
-        cd "$dir" || exit
-        7z x "${jar##*/}" version.json
-    )
+for dir in "$BASE_DIR"/*; do
+    [ -d "$dir" ] || continue
+
+    version_id=$(basename "$dir")
+    jar_file="$dir/${version_id}.jar"
+
+    if [ -f "$jar_file" ]; then
+        echo "Processing $jar_file ..."
+        (
+            cd "$dir"
+            7z x "${version_id}.jar" version.json -y
+        )
+    else
+        echo "Warning: $jar_file not found, skipping"
+    fi
 done
-
-printf "\n\n\nDone.\n"
