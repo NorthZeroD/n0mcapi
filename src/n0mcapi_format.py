@@ -1,6 +1,7 @@
 from typing import TypedDict
 
 class VersionN0(TypedDict):
+    index_old_to_new: int
     version_id: str
     version_type: str
     release_time: str
@@ -43,5 +44,6 @@ class ContentN0(TypedDict):
     latest_version: str
     latest_release: str
     latest_snapshot: str
+    number_of_versions: int
     version: VersionN0
     # versions...

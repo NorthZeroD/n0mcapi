@@ -9,14 +9,19 @@ def extract_data_from_version_manifest_v2_json(
     j: VersionManifestV2 = json.loads(version_manifest_v2_json_str)
 
     versions: list[VersionV2] = j["versions"]
+    number_of_versions = len(versions)
     latest: Latest = j["latest"]
 
     result: dict = {}
     result["latest_version"] = latest["snapshot"]
     result["latest_release"] = latest["release"]
     result["latest_snapshot"] = latest["snapshot"]
+    result["number_of_versions"] = number_of_versions
+
     for v in versions:
+        index = versions.index(v)
         result[v["id"]] = {
+            "index_old_to_new": number_of_versions - 1 - index,
             "version_id": v["id"],
             "version_type": v["type"],
             "release_time": v["releaseTime"],
